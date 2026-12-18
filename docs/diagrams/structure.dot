@@ -1,0 +1,39 @@
+digraph structure {
+  graph [rankdir=TB, fontname="DejaVu Serif", fontsize=11, nodesep=0.4, ranksep=0.55, dpi=160, newrank=true];
+  node  [shape=box, style="rounded,filled", fontname="DejaVu Serif", fontsize=10, fillcolor="#e4ddd0"];
+  edge  [fontname="DejaVu Serif", fontsize=9];
+
+  subgraph cluster_sim { label="Симуляція"; style=dashed;
+    gz   [label="Gazebo Harmonic\nсвіт maze.sdf\nфізика, LiDAR, камера"];
+    sitl [label="ArduPilot SITL\n(arducopter, JSON)"];
+  }
+  subgraph cluster_bridge { label="Обмін"; style=dashed;
+    bridge [label="ros_gz_bridge\n/lidar -> /scan"];
+    link   [label="mav_link\nMAVLink <-> ROS 2\n/clock, /kv/odom, TF", fillcolor="#f4efe6"];
+  }
+  subgraph cluster_ours { label="Пакет kvadro"; style=dashed;
+    mapper  [label="mapper\nкарта log-odds", fillcolor="#f4efe6"];
+    planner [label="planner\nA* + згладжування", fillcolor="#f4efe6"];
+    follower[label="follower\nшлях -> швидкість", fillcolor="#f4efe6"];
+    mission [label="mission\nскінченний автомат", fillcolor="#f4efe6"];
+    guard   [label="guard\nтайм-аути, відстань", fillcolor="#f4efe6"];
+    scene   [label="scene\nперешкоди", fillcolor="#f4efe6"];
+  }
+  bag [label="rosbag2 -> tools/\nпоказники, графіки, відео", shape=folder];
+
+  gz -> sitl [label="JSON :9002", dir=both];
+  gz -> bridge;
+  sitl -> link [label="TCP 5760", dir=both];
+  bridge -> mapper; bridge -> follower; bridge -> guard;
+  link -> mapper [label="TF"];
+  mapper -> planner [label="/kv/map"];
+  mission -> planner [label="/kv/goal"];
+  planner -> follower [label="/kv/path"];
+  follower -> link [label="/kv/cmd_vel"];
+  mission -> link [label="takeoff / land"];
+  guard -> mission [label="/kv/alarm"];
+  scene -> gz [label="gz service create"];
+  mission -> bag [style=dotted, arrowhead=none];
+  {rank=same; mapper; mission; guard}
+  {rank=same; planner; scene}
+}

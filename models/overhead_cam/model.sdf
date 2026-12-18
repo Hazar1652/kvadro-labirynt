@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="overhead_cam">
+    <static>true</static>
+    <pose>0 0 24 0 1.5708 0</pose>
+    <link name="body">
+      <sensor name="overhead" type="camera">
+        <topic>overhead</topic>
+        <update_rate>10</update_rate>
+        <always_on>1</always_on>
+        <camera>
+          <horizontal_fov>0.95</horizontal_fov>
+          <image><width>720</width><height>720</height><format>R8G8B8</format></image>
+          <clip><near>1</near><far>40</far></clip>
+        </camera>
+      </sensor>
+    </link>
+  </model>
+</sdf>

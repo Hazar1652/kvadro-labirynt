@@ -1,0 +1,33 @@
+{"kind": "static", "points": [], "radius": 0.2, "topic": "scene", "bag_t": 0.0}
+{"event": "ready", "t": 7.78, "phase": "waiting", "checks": ["autopilot", "navigation", "odom", "scan", "map", "services"], "topic": "event", "bag_t": 7.758}
+{"event": "phase", "t": 7.78, "phase": "takeoff", "to": "takeoff", "cause": "ready", "topic": "event", "bag_t": 7.758}
+{"event": "takeoff_request", "t": 7.9, "phase": "takeoff", "topic": "event", "bag_t": 7.878}
+{"event": "airborne", "t": 16.38, "phase": "takeoff", "alt": 1.409999966621399, "start": [0.0, 0.0], "yaw": 0.0, "targets": [[-4.6, -1.4], [-6.4, -0.5], [-8.2, 0.1], [-6.4, 1.4], [-4.6, 0.4]], "topic": "event", "bag_t": 16.358}
+{"event": "phase", "t": 16.38, "phase": "planning", "to": "planning", "cause": "airborne", "topic": "event", "bag_t": 16.358}
+{"event": "leg", "t": 16.38, "phase": "planning", "index": 1, "target": [-4.6, -1.4], "topic": "event", "bag_t": 16.358}
+{"event": "phase", "t": 16.5, "phase": "flying", "to": "flying", "cause": "path", "topic": "event", "bag_t": 16.478}
+{"event": "phase", "t": 58.5, "phase": "settling", "to": "settling", "cause": "inside", "topic": "event", "bag_t": 58.478}
+{"event": "reached", "t": 61.1, "phase": "settling", "point": 1, "target": [-4.6, -1.4], "actual": [-4.593, -1.403], "error": 0.007, "time": 61.1, "leg_time": 44.72, "topic": "event", "bag_t": 61.078}
+{"event": "phase", "t": 61.1, "phase": "planning", "to": "planning", "cause": "next", "topic": "event", "bag_t": 61.078}
+{"event": "leg", "t": 61.1, "phase": "planning", "index": 2, "target": [-6.4, -0.5], "topic": "event", "bag_t": 61.078}
+{"event": "phase", "t": 61.18, "phase": "flying", "to": "flying", "cause": "path", "topic": "event", "bag_t": 61.158}
+{"event": "phase", "t": 68.7, "phase": "settling", "to": "settling", "cause": "inside", "topic": "event", "bag_t": 68.678}
+{"event": "reached", "t": 71.3, "phase": "settling", "point": 2, "target": [-6.4, -0.5], "actual": [-6.427, -0.534], "error": 0.044, "time": 71.3, "leg_time": 10.2, "topic": "event", "bag_t": 71.278}
+{"event": "phase", "t": 71.3, "phase": "planning", "to": "planning", "cause": "next", "topic": "event", "bag_t": 71.278}
+{"event": "leg", "t": 71.3, "phase": "planning", "index": 3, "target": [-8.2, 0.1], "topic": "event", "bag_t": 71.278}
+{"event": "phase", "t": 71.38, "phase": "flying", "to": "flying", "cause": "path", "topic": "event", "bag_t": 71.358}
+{"event": "phase", "t": 98.7, "phase": "settling", "to": "settling", "cause": "inside", "topic": "event", "bag_t": 98.678}
+{"event": "reached", "t": 101.5, "phase": "settling", "point": 3, "target": [-8.2, 0.1], "actual": [-8.207, 0.122], "error": 0.023, "time": 101.5, "leg_time": 30.2, "topic": "event", "bag_t": 101.478}
+{"event": "phase", "t": 101.5, "phase": "planning", "to": "planning", "cause": "next", "topic": "event", "bag_t": 101.478}
+{"event": "leg", "t": 101.5, "phase": "planning", "index": 4, "target": [-6.4, 1.4], "topic": "event", "bag_t": 101.478}
+{"event": "phase", "t": 101.58, "phase": "flying", "to": "flying", "cause": "path", "topic": "event", "bag_t": 101.558}
+{"event": "phase", "t": 125.7, "phase": "settling", "to": "settling", "cause": "inside", "topic": "event", "bag_t": 125.678}
+{"event": "reached", "t": 128.18, "phase": "settling", "point": 4, "target": [-6.4, 1.4], "actual": [-6.382, 1.414], "error": 0.023, "time": 128.18, "leg_time": 26.68, "topic": "event", "bag_t": 128.158}
+{"event": "phase", "t": 128.18, "phase": "planning", "to": "planning", "cause": "next", "topic": "event", "bag_t": 128.158}
+{"event": "leg", "t": 128.18, "phase": "planning", "index": 5, "target": [-4.6, 0.4], "topic": "event", "bag_t": 128.158}
+{"event": "phase", "t": 128.3, "phase": "flying", "to": "flying", "cause": "path", "topic": "event", "bag_t": 128.278}
+{"event": "phase", "t": 134.38, "phase": "settling", "to": "settling", "cause": "inside", "topic": "event", "bag_t": 134.358}
+{"event": "reached", "t": 135.78, "phase": "settling", "point": 5, "target": [-4.6, 0.4], "actual": [-4.557, 0.412], "error": 0.044, "time": 135.78, "leg_time": 7.6, "topic": "event", "bag_t": 135.758}
+{"event": "phase", "t": 135.78, "phase": "landing", "to": "landing", "cause": "last", "topic": "event", "bag_t": 135.758}
+{"event": "phase", "t": 148.3, "phase": "done", "to": "done", "cause": "landed", "topic": "event", "bag_t": 148.278}
+{"event": "finished", "t": 149.3, "phase": "done", "success": true, "flight_time": 132.92, "points": [{"point": 1, "target": [-4.6, -1.4], "actual": [-4.593, -1.403], "error": 0.007, "time": 61.1}, {"point": 2, "target": [-6.4, -0.5], "actual": [-6.427, -0.534], "error": 0.044, "time": 71.3}, {"point": 3, "target": [-8.2, 0.1], "actual": [-8.207, 0.122], "error": 0.023, "time": 101.5}, {"point": 4, "target": [-6.4, 1.4], "actual": [-6.382, 1.414], "error": 0.023, "time": 128.18}, {"point": 5, "target": [-4.6, 0.4], "actual": [-4.557, 0.412], "error": 0.044, "time": 135.78}], "topic": "event", "bag_t": 149.278}

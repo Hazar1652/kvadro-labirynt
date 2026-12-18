@@ -1,0 +1,75 @@
+mav_link:
+  ros__parameters:
+    url: tcp:127.0.0.1:5760
+    altitude: 1.5
+    rate: 20.0
+    cmd_timeout: 0.5
+    alt_gain: 0.8
+    alt_rate_max: 0.5
+    arm_timeout: 240.0
+
+mapper:
+  ros__parameters:
+    origin_x: -12.0
+    origin_y: -12.0
+    size: 24.0
+    resolution: 0.05
+    use_range: 8.0
+    beam_step: 2
+    lidar_yaw: 0.0
+    period: 0.5
+    max_tilt_deg: 6.0
+
+planner:
+  ros__parameters:
+    algorithm: A
+    clearance: 0.5
+    end_clearance: 0.3
+    end_radius: 0.8
+    factor: 2
+    unknown_cost: 2.0
+    smoothing: full
+    check_period: 0.5
+    check_ahead: 3.0
+    check_skip: 0.4
+    block_margin: 0.4
+    retry_period: 1.0
+
+follower:
+  ros__parameters:
+    max_speed: 0.8
+    min_speed: 0.1
+    lookahead: 0.45
+    decel: 0.5
+    accel: 0.8
+    bend_slowdown: 0.75
+    bend_window: 1.5
+    start_radius: 0.8
+    start_speed: 0.3
+    final_zone: 0.5
+    final_gain: 1.2
+    rate: 20.0
+    stop_distance: 0.35
+    stop_cone_deg: 12.0
+    lidar_yaw: 0.0
+
+guard:
+  ros__parameters:
+    odom_timeout: 1.0
+    scan_timeout: 1.5
+    map_timeout: 5.0
+    critical_distance: 0.25
+    critical_count: 3
+    self_hit: 0.1
+
+mission:
+  ros__parameters:
+    tolerance: 0.2
+    settle_time: 0.8
+    settle_speed: 0.15
+    ready_timeout: 300.0
+    takeoff_timeout: 120.0
+    plan_timeout: 20.0
+    leg_timeout: 240.0
+    mission_timeout: 900.0
+    land_timeout: 60.0

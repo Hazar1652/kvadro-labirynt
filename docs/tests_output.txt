@@ -1,0 +1,75 @@
+test_cell_and_back (test_grid_and_map.GeometryTest) ... ok
+test_coarser (test_grid_and_map.GeometryTest) ... ok
+test_negative_side_uses_floor (test_grid_and_map.GeometryTest) ... ok
+test_no_echo_clears_up_to_use_range (test_grid_and_map.LogOddsTest) ... ok
+test_obstacle_appears_and_then_cleared (test_grid_and_map.LogOddsTest) ... ok
+test_short_and_nan_ranges_ignored (test_grid_and_map.LogOddsTest) ... ok
+test_unknown_before_scan (test_grid_and_map.LogOddsTest) ... ok
+test_wall_ring_and_free_inside (test_grid_and_map.LogOddsTest) ... ok
+test_yaw_rotates_beams (test_grid_and_map.LogOddsTest) ... ok
+test_coarsen_rules (test_grid_and_map.MaskTest) ... ok
+test_disk (test_grid_and_map.MaskTest) ... ok
+test_inflate_radius (test_grid_and_map.MaskTest) ... ok
+test_relax_only_near_centers (test_grid_and_map.MaskTest) ... ok
+test_fault_from_any_state_once (test_mission_route_metrics.FsmTest) ... ok
+test_full_mission (test_mission_route_metrics.FsmTest) ... ok
+test_ignored_events (test_mission_route_metrics.FsmTest) ... ok
+test_replan_and_drift (test_mission_route_metrics.FsmTest) ... ok
+test_empty_log (test_mission_route_metrics.MetricsTest) ... ok
+test_summary (test_mission_route_metrics.MetricsTest) ... ok
+test_project_route_file (test_mission_route_metrics.RouteTest) ... ok
+test_read_with_comments (test_mission_route_metrics.RouteTest) ... ok
+test_to_world_subtracts_offsets (test_mission_route_metrics.RouteTest) ... ok
+test_too_short (test_mission_route_metrics.RouteTest) ... ok
+test_errors_and_order (test_mission_route_metrics.WaypointsTest) ... ok
+test_diagonal_cannot_cut_corner (test_search.FindPathTest) ... ok
+test_dijkstra_expands_more_than_astar (test_search.FindPathTest) ... ok
+test_extra_cost_pushes_path_away (test_search.FindPathTest) ... ok
+test_four_neighbours_never_go_diagonal (test_search.FindPathTest) ... ok
+test_goes_around_wall (test_search.FindPathTest) ... ok
+test_no_path_when_closed (test_search.FindPathTest) ... ok
+test_start_equals_goal (test_search.FindPathTest) ... ok
+test_start_or_goal_blocked_or_outside (test_search.FindPathTest) ... ok
+test_straight_line (test_search.FindPathTest) ... ok
+test_values (test_search.HeuristicTest) ... ok
+test_variant_three_is_four_connected_astar (test_search.HeuristicTest) ... ok
+test_first_blocked (test_smoothing_planning.PlannerTest) ... ok
+test_goal_close_to_wall_is_reachable (test_smoothing_planning.PlannerTest) ... ok
+test_no_path (test_smoothing_planning.PlannerTest) ... ok
+test_plan_around_wall_keeps_clearance (test_smoothing_planning.PlannerTest) ... ok
+test_unknown_algorithm (test_smoothing_planning.PlannerTest) ... ok
+test_length_and_turns (test_smoothing_planning.PolylineTest) ... ok
+test_thin_removes_collinear (test_smoothing_planning.PolylineTest) ... ok
+test_forbidden_points_do_not_move (test_smoothing_planning.SmoothTest) ... ok
+test_full_converges_and_shortens (test_smoothing_planning.SmoothTest) ... ok
+test_off_keeps_points (test_smoothing_planning.SmoothTest) ... ok
+test_once_is_single_pass_and_endpoints_fixed (test_smoothing_planning.SmoothTest) ... ok
+test_short_path_and_bad_mode (test_smoothing_planning.SmoothTest) ... ok
+test_empty_cone (test_tracking.LidarConeTest) ... ok
+test_nearest_in_cone (test_tracking.LidarConeTest) ... ok
+test_limit_change (test_tracking.SpeedTest) ... ok
+test_never_above_limit (test_tracking.SpeedTest) ... ok
+test_slows_near_end_and_in_turns (test_tracking.SpeedTest) ... ok
+test_bend (test_tracking.TrackerTest) ... ok
+test_duplicate_points (test_tracking.TrackerTest) ... ok
+test_point_at_clamps (test_tracking.TrackerTest) ... ok
+test_projection_and_progress_only_grows (test_tracking.TrackerTest) ... ok
+
+----------------------------------------------------------------------
+Ran 56 tests in 0.182s
+
+OK
+Name                    Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------------
+kvadro/__init__.py          0      0      0      0   100%
+kvadro/gridmap.py          53      0     10      0   100%
+kvadro/metrics.py          25      0     18      0   100%
+kvadro/mission_fsm.py      52      0     14      0   100%
+kvadro/occupancy.py        46      0      2      0   100%
+kvadro/planning.py         70      2     22      2    96%   92-93
+kvadro/route.py            17      0     12      0   100%
+kvadro/search.py           85      1     32      1    98%   58
+kvadro/smoothing.py        56      0     24      0   100%
+kvadro/tracking.py         65      3     18      3    93%   29, 47, 57
+-------------------------------------------------------------------
+TOTAL                     469      6    152      6    98%

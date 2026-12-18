@@ -1,0 +1,7 @@
+radius: 0.2
+static:
+  - [-5.0, 2.5]
+dynamic:
+  leg: 4
+  after: 4.0
+  ahead: 2.5

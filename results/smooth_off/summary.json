@@ -1,0 +1,33 @@
+{
+ "success": true,
+ "points_reached": 5,
+ "planned_length": 56.08,
+ "travelled": 62.88,
+ "planning_ms_total": 1189.8,
+ "planning_ms_mean": 79.2,
+ "expanded": 32185,
+ "straight": 561,
+ "diagonal": 0,
+ "turns": 52,
+ "passes": [
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "replans": 6,
+ "mission_time": 144.3,
+ "min_distance": 0.368,
+ "max_error": 0.045,
+ "mean_error": 0.025,
+ "errors": [
+  0.007,
+  0.045,
+  0.016,
+  0.016,
+  0.043
+ ],
+ "run": "smooth_off",
+ "bag_t0": 1.969
+}

@@ -1,0 +1,27 @@
+digraph topics {
+  graph [rankdir=LR, fontname="DejaVu Serif", dpi=160, nodesep=0.25, ranksep=0.5];
+  node [fontname="DejaVu Serif", fontsize=10];
+  edge [arrowsize=0.7];
+  node [shape=ellipse, style=filled, fillcolor="#f4efe6"];
+  mav_link; mapper; planner; follower; guard; mission; scene; bridge [label="ros_gz_bridge", fillcolor="#e4ddd0"];
+  node [shape=box, style="filled", fillcolor="#fbf8f2"];
+  scan [label="/scan\nLaserScan"]; odom [label="/kv/odom\nOdometry"]; tf [label="/tf\nmap->base_link"];
+  clock [label="/clock"]; map [label="/kv/map\nOccupancyGrid"]; goal [label="/kv/goal\nPointStamped"];
+  path [label="/kv/path\nPath"]; cmd [label="/kv/cmd_vel\nTwist"]; fc [label="/kv/fc\nString JSON"];
+  info [label="/kv/plan_info"]; obst [label="/kv/obstacle"]; alarm [label="/kv/alarm"];
+  follow [label="/kv/follow\nBool"]; event [label="/kv/event"];
+  node [shape=box, style="rounded,filled", fillcolor="#d7e4dc"];
+  takeoff [label="/kv/takeoff\nTrigger"]; land [label="/kv/land\nTrigger"];
+
+  bridge -> scan;
+  mav_link -> {odom tf clock fc};
+  scan -> {mapper follower guard mission};
+  tf -> mapper; mapper -> map; map -> {planner guard mission};
+  odom -> {planner follower mission scene guard};
+  mission -> {goal follow event}; goal -> planner; follow -> follower;
+  planner -> {path info}; path -> {follower mission scene};
+  follower -> {cmd obst}; cmd -> mav_link; obst -> planner;
+  guard -> alarm; alarm -> mission; fc -> {mission guard};
+  event -> scene;
+  mission -> {takeoff land} [style=dashed]; takeoff -> mav_link [style=dashed]; land -> mav_link [style=dashed];
+}

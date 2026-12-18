@@ -1,0 +1,24 @@
+digraph states {
+  graph [rankdir=TB, fontname="DejaVu Serif", dpi=160, nodesep=0.5];
+  node [shape=box, style="rounded,filled", fillcolor="#e4ddd0", fontname="DejaVu Serif", fontsize=10];
+  edge [fontname="DejaVu Serif", fontsize=9];
+  WAITING [label="WAITING\nперевірка автопілота,\nGPS/EKF, тем, сервісів"];
+  TAKEOFF [label="TAKEOFF\nGUIDED, arm, зліт 1,5 м"];
+  PLANNING [label="PLANNING\nціль -> /kv/goal,\nчекаємо шлях"];
+  FLYING [label="FLYING\nfollower веде дрон"];
+  SETTLING [label="SETTLING\nу межах 0,2 м,\nчекаємо зупинки 0,8 с"];
+  LANDING [label="LANDING"];
+  DONE [label="DONE", fillcolor="#d7e4dc"];
+  ABORTED [label="ABORTED\nаварійна посадка", fillcolor="#efd3ca"];
+  WAITING -> TAKEOFF [label="ready"];
+  TAKEOFF -> PLANNING [label="airborne"];
+  PLANNING -> FLYING [label="path"];
+  FLYING -> PLANNING [label="path_lost\n(перешкода, перебудова)"];
+  FLYING -> SETTLING [label="inside"];
+  SETTLING -> FLYING [label="outside"];
+  SETTLING -> PLANNING [label="next"];
+  SETTLING -> LANDING [label="last"];
+  LANDING -> DONE [label="landed"];
+  any [shape=plaintext, label="будь-який стан:\nalarm, тайм-аут,\nнемає шляху, disarm", fillcolor=none];
+  any -> ABORTED [label="fault", color="#b5452b"];
+}

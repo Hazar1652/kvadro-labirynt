@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.coverage
+build/
+install/
+log/
+results/*/bag/
+results/*/*.mp4
+results/*/overhead_frames.csv
+*.mp4
